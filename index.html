@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChacaDavid</title>
+<meta name="claude:search" content="Página de presentación de ChacaDavid, cantante de chicha peruana con música variada. Fondo animado con afiches fluorescentes al estilo de los carteles chicheros, fotos de sus shows en vivo, tipos de evento y un formulario para cotizar por WhatsApp.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="ChacaDavid, La Nueva Imagen. Cantante de chicha peruana con música variada para matrimonios, cumpleaños, aniversarios y fiestas. Cotiza por WhatsApp.">
+<meta property="og:title" content="ChacaDavid, cantante de chicha peruana">
+<meta property="og:description" content="Música variada y chicha peruana para tu evento. Cotiza por WhatsApp.">
+<meta property="og:image" content="logo.png">
+<meta name="theme-color" content="#0a0810">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Diseño: noche oscura con dorado y vino. Los carteles chicheros fluorescentes aparecen solo en el muro animado del inicio y en pequeños detalles. */
+  :root{
+    color-scheme:dark;
+    --negro:#0a0810;
+    --carbon:#14101b;
+    --vino:#6e1224;
+    --oro:#d9aa43;
+    --oro-claro:#f0d089;
+    --rosa:#ff2d95;
+    --amarillo:#ffe11a;
+    --verde:#35f28a;
+    --celeste:#22d3ee;
+    --naranja:#ff7a1a;
+    --marfil:#f6efe2;
+    --gris:#bdb3c4;
+    --linea:rgba(217,170,67,.35);
+    --cartel:"Anton","Impact","Arial Narrow Bold",sans-serif;
+    --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+    --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    background:var(--negro);color:var(--marfil);
+    font-family:var(--sans);font-size:17px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--negro)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--oro-claro);outline-offset:3px}
+  .wrap{
+    width:min(1160px,100%);margin-inline:auto;
+    padding-left:max(20px,env(safe-area-inset-left,0px));
+    padding-right:max(20px,env(safe-area-inset-right,0px));
+  }
+
+  /* ---------- Cabecera ---------- */
+  .cabecera{
+    position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+    background:rgba(10,8,16,.9);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--linea);
+  }
+  .cabecera .wrap{display:flex;align-items:center;gap:28px;padding-block:10px}
+  .marca{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+  .marca img{width:48px;height:48px;object-fit:contain}
+  .marca span{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--oro-claro)}
+  .menu{display:flex;gap:28px}
+  .menu a{text-decoration:none;font-size:.95rem;font-weight:500;color:var(--marfil);opacity:.85}
+  .menu a:hover{opacity:1;color:var(--oro-claro)}
+
+  /* ---------- Botones ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:14px 28px;border-radius:2px;
+    font:700 .98rem var(--sans);text-decoration:none;cursor:pointer;
+    border:1px solid var(--oro);
+    transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease;
+  }
+  .btn.lleno{background:var(--oro);color:#1a1306;box-shadow:0 10px 26px rgba(217,170,67,.22)}
+  .btn.lleno:hover{background:var(--oro-claro);transform:translateY(-2px);box-shadow:0 14px 30px rgba(217,170,67,.32)}
+  .btn.borde{background:transparent;color:var(--oro-claro)}
+  .btn.borde:hover{background:var(--oro);color:#1a1306}
+  .btn.chico{padding:9px 18px;font-size:.92rem}
+
+  /* ---------- Inicio con muro de afiches ---------- */
+  .inicio{position:relative;overflow:hidden;isolation:isolate;padding:80px 0 96px}
+  .muro{
+    position:absolute;inset:-12% -10%;z-index:-2;
+    display:flex;flex-direction:column;justify-content:space-around;gap:16px;
+    transform:rotate(-6deg);opacity:.55;filter:saturate(.8);pointer-events:none;
+  }
+  .fila{display:flex;width:max-content}
+  .muro.listo .fila{animation:correr 70s linear infinite}
+  .muro.listo .fila.inversa{animation-direction:reverse;animation-duration:90s}
+  .muro.listo .fila:nth-child(3){animation-duration:55s;animation-delay:-18s}
+  .muro.listo .fila:nth-child(2){animation-delay:-30s}
+  @keyframes correr{to{transform:translateX(-50%)}}
+  .t{
+    flex:none;margin-right:16px;padding:12px 26px 8px;
+    font-family:var(--cartel);font-size:clamp(2.2rem,5vw,3.8rem);line-height:1;text-transform:uppercase;
+    border:3px solid #0a0810;transform:skewX(-7deg);
+    box-shadow:5px 5px 0 rgba(0,0,0,.6);white-space:nowrap;
+  }
+  .t.y{background:var(--amarillo);color:#e0127a}
+  .t.r{background:var(--rosa);color:var(--amarillo)}
+  .t.v{background:var(--verde);color:#14052a}
+  .t.c{background:var(--celeste);color:#b40f7a}
+  .t.n{background:var(--naranja);color:#14052a}
+  .t.k{background:#110a1d;color:var(--oro-claro);border-color:var(--oro)}
+  .inicio::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(ellipse 70% 80% at 28% 50%, rgba(10,8,16,.9) 0 38%, rgba(10,8,16,.4) 100%),
+      linear-gradient(180deg, rgba(10,8,16,.5), transparent 25%, transparent 70%, var(--negro));
+  }
+  .inicio .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+
+  .inicio h1{
+    font-family:var(--cartel);font-weight:400;text-transform:uppercase;
+    font-size:clamp(3.6rem,11vw,8rem);line-height:.94;letter-spacing:.02em;
+    background:linear-gradient(180deg,#fff0c4 0%,var(--oro-claro) 35%,var(--oro) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(4px 4px 0 var(--vino)) drop-shadow(0 0 28px rgba(217,170,67,.28));
+    transform:skewX(-5deg);transform-origin:left bottom;
+    animation:apareceh1 .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes apareceh1{from{opacity:0;transform:translateY(26px) skewX(-5deg) scale(.95)}}
+  @keyframes aparece{from{opacity:0;transform:translateY(26px)}}
+  .subtitulo{
+    margin-top:28px;font-family:var(--serif);font-style:italic;font-weight:500;
+    font-size:clamp(1.4rem,3.2vw,2rem);line-height:1.25;color:var(--oro-claro);
+    animation:aparece .8s .15s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .intro{margin-top:18px;max-width:46ch;color:#e4dcd0;font-size:1.1rem;animation:aparece .8s .3s cubic-bezier(.2,.8,.2,1) both}
+  .acciones{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap;animation:aparece .8s .45s cubic-bezier(.2,.8,.2,1) both}
+
+  .retrato{position:relative;justify-self:center;width:min(410px,100%);animation:aparece 1s .2s cubic-bezier(.2,.8,.2,1) both}
+  .retrato .arco{
+    aspect-ratio:4/5;border-radius:999px 999px 6px 6px;overflow:hidden;
+    border:2px solid var(--oro);padding:10px;background:var(--carbon);
+    box-shadow:14px 14px 0 var(--vino),0 30px 60px rgba(0,0,0,.5);
+  }
+  .retrato .arco div{width:100%;height:100%;border-radius:999px 999px 2px 2px;overflow:hidden}
+  .retrato img.foto{width:100%;height:100%;object-fit:cover;object-position:58% 38%}
+  .sello{
+    position:absolute;left:-40px;bottom:-30px;width:150px;height:150px;border-radius:50%;
+    background:var(--negro);border:2px solid var(--oro);display:grid;place-items:center;padding:14px;
+    box-shadow:0 14px 30px rgba(0,0,0,.6);animation:flota 5s ease-in-out infinite;
+  }
+  .sello img{width:100%;height:100%;object-fit:contain}
+  @keyframes flota{50%{transform:translateY(-10px) rotate(-4deg)}}
+  .pegatina-grande{
+    position:absolute;right:-26px;top:20px;width:118px;height:118px;border-radius:50%;
+    display:grid;place-items:center;text-align:center;padding:12px;
+    background:var(--oro);color:#1a1306;border:3px solid var(--negro);
+    font-family:var(--cartel);font-size:1.2rem;line-height:1.05;text-transform:uppercase;
+    transform:rotate(12deg);box-shadow:0 10px 24px rgba(0,0,0,.5);animation:latido 2.6s ease-in-out infinite;
+  }
+  @keyframes latido{0%,100%{transform:rotate(12deg) scale(1)}50%{transform:rotate(7deg) scale(1.08)}}
+
+  /* ---------- Cinta que corre ---------- */
+  .cinta{
+    background:var(--vino);color:var(--oro-claro);overflow:hidden;
+    border-block:1px solid var(--oro);padding:12px 0 8px;
+  }
+  .pista{display:flex;width:max-content}
+  .cinta.listo .pista{animation:correr 45s linear infinite}
+  .pista span{flex:none;margin-right:34px;font-family:var(--cartel);font-size:1.5rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+
+  /* ---------- Secciones ---------- */
+  section{padding:96px 0}
+  h2{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(2.1rem,4.8vw,3.3rem);line-height:1.1;
+    color:var(--marfil);max-width:20ch;
+  }
+  h2::after{content:"";display:block;width:64px;height:3px;background:var(--oro);margin-top:20px}
+  .lead{margin-top:20px;color:var(--gris);max-width:52ch;font-size:1.1rem}
+  .dos{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:center}
+  .dos.invertido{grid-template-columns:1.15fr .85fr}
+  .texto h2{margin-bottom:26px}
+  .texto p{max-width:54ch;color:#e4dcd0}
+  .texto p+p{margin-top:16px}
+
+  .marco{position:relative;transition:transform .35s ease}
+  .marco img{width:100%;border:2px solid var(--oro);border-radius:3px;object-fit:cover;box-shadow:14px 14px 0 var(--vino),0 26px 50px rgba(0,0,0,.45)}
+  .marco.alto{transform:rotate(-1.5deg)}
+  .marco.alto img{aspect-ratio:5/7;object-position:50% 20%}
+  .marco.ancho{transform:rotate(1.5deg)}
+  .marco.ancho img{aspect-ratio:5/4}
+  .marco:hover{transform:rotate(0)}
+
+  /* En vivo */
+  .envivo{background:var(--carbon);border-block:1px solid var(--linea)}
+  .polaroids{margin-top:56px;display:flex;flex-wrap:wrap;gap:44px 52px;justify-content:center;align-items:center}
+  .pol{
+    position:relative;width:min(290px,100%);background:#f7f0e2;padding:12px 12px 44px;
+    box-shadow:0 22px 44px rgba(0,0,0,.55);transition:transform .35s ease;
+  }
+  .pol img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .pol.a{transform:rotate(-3deg)}
+  .pol.b{transform:rotate(2.5deg)}
+  .pol:hover{transform:rotate(0) scale(1.04);z-index:2}
+  .pol .pegatina{
+    position:absolute;right:-12px;bottom:-14px;padding:6px 16px 4px;
+    background:var(--vino);color:var(--oro-claro);border:1px solid var(--oro);
+    font-family:var(--cartel);font-size:1.15rem;letter-spacing:.05em;text-transform:uppercase;transform:rotate(-5deg);
+  }
+  .pol.b .pegatina{right:auto;left:-12px;transform:rotate(5deg)}
+  .pide{
+    width:min(300px,100%);padding:34px 28px;text-align:center;
+    background:var(--negro);border:1px solid var(--oro);
+    box-shadow:10px 10px 0 var(--vino);
+  }
+  .pide p{font-family:var(--serif);font-size:1.7rem;font-weight:500;line-height:1.2;margin-bottom:22px;color:var(--oro-claro)}
+
+  /* Repertorio */
+  .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+  .tres article{
+    padding:30px 28px 34px;background:var(--carbon);
+    border:1px solid var(--linea);border-top-width:5px;
+    transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+  }
+  .tres article:nth-child(1){border-top-color:var(--rosa)}
+  .tres article:nth-child(2){border-top-color:var(--celeste)}
+  .tres article:nth-child(3){border-top-color:var(--verde)}
+  .tres article:hover{transform:translateY(-8px);border-color:var(--oro);box-shadow:0 22px 40px rgba(0,0,0,.45)}
+  .tres h3{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.15;color:var(--oro-claro);margin-bottom:12px}
+  .tres p{color:var(--gris)}
+
+  /* Eventos */
+  .eventos ul{list-style:none;margin-top:30px;max-width:500px}
+  .eventos li{
+    display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid var(--linea);
+    font-family:var(--serif);font-size:1.45rem;
+  }
+  .eventos li:first-child{border-top:1px solid var(--linea)}
+  .eventos li::before{content:"★";font-size:1rem;color:var(--oro)}
+  .nota{margin-top:24px;color:var(--gris);max-width:46ch}
+
+  /* Contacto */
+  .contacto{
+    background:radial-gradient(ellipse 60% 80% at 20% 0%, rgba(110,18,36,.5), transparent 70%),var(--negro);
+    border-top:1px solid var(--linea);
+  }
+  .contacto .dos{align-items:start}
+  .datos{margin-top:32px;display:grid;gap:20px}
+  .datos dt{font-size:.92rem;color:var(--gris)}
+  .datos dd{font-family:var(--serif);font-size:1.7rem;color:var(--marfil)}
+  .datos a{text-decoration:none;border-bottom:2px solid var(--oro)}
+  .datos a:hover{color:var(--oro-claro)}
+  form{
+    background:var(--carbon);border:1px solid var(--oro);padding:36px;border-radius:3px;
+    display:grid;gap:20px;box-shadow:10px 10px 0 var(--vino),0 26px 56px rgba(0,0,0,.45);
+  }
+  form h3{font-family:var(--serif);font-weight:500;font-size:1.8rem}
+  label{display:grid;gap:6px;font-size:.92rem;font-weight:600;color:var(--oro-claro)}
+  input,select,textarea{
+    font:400 1rem var(--sans);color:var(--marfil);background:var(--negro);
+    border:1px solid rgba(246,239,226,.28);border-radius:2px;padding:12px 14px;width:100%;
+  }
+  select option{background:var(--negro)}
+  input::placeholder,textarea::placeholder{color:#857a8f}
+  input:focus,select:focus,textarea:focus{border-color:var(--oro);outline:2px solid rgba(217,170,67,.35);outline-offset:0}
+  .fila-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  form .btn{width:100%;padding:16px}
+  .ayuda{font-size:.88rem;color:var(--gris);text-align:center}
+
+  /* Pie */
+  footer{border-top:1px solid var(--linea);padding:40px 0 104px;background:var(--carbon)}
+  footer .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:space-between}
+  footer .marca span{font-size:1.2rem}
+  footer p{color:var(--gris);font-size:.92rem}
+  footer nav{display:flex;gap:22px;flex-wrap:wrap}
+  footer nav a{font-size:.92rem;text-decoration:none;opacity:.85}
+  footer nav a:hover{color:var(--oro-claro);opacity:1}
+
+  /* Botón flotante */
+  .flotante{
+    position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:30;
+    display:flex;align-items:center;gap:10px;background:#1fa855;color:#fff;text-decoration:none;font-weight:700;
+    padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.5);animation:pulso 2.4s ease-out infinite;
+  }
+  .flotante:hover{background:#25bd62}
+  .flotante svg{width:22px;height:22px;fill:currentColor}
+  @keyframes pulso{0%{box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 0 rgba(31,168,85,.6)}70%,100%{box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 18px rgba(31,168,85,0)}}
+
+  /* ---------- Móvil ---------- */
+  @media (max-width:900px){
+    .menu{display:none}
+    .inicio{padding:52px 0 84px}
+    .inicio .wrap,.dos,.dos.invertido{grid-template-columns:1fr;gap:60px}
+    .retrato{width:min(330px,84%)}
+    .sello{left:-18px;width:118px;height:118px;bottom:-24px}
+    .pegatina-grande{right:-18px;width:98px;height:98px;font-size:1rem}
+    .tres{grid-template-columns:1fr}
+    section{padding:72px 0}
+    .marco.alto{width:min(340px,88%);margin-inline:auto}
+    .muro{opacity:.45}
+  }
+  @media (max-width:520px){
+    .fila-form{grid-template-columns:1fr}
+    form{padding:24px}
+    .marca span{font-size:1.15rem}
+    .flotante span{display:none}
+    .flotante{padding:14px}
+    .pista span{font-size:1.3rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+
+<header class="cabecera">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="ChacaDavid, ir al inicio">
+      <img src="logo.png" alt="">
+      <span>ChacaDavid</span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#conoce">Conócelo</a>
+      <a href="#envivo">En vivo</a>
+      <a href="#repertorio">Música</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn lleno chico" href="#contacto">Cotizar</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <div class="inicio">
+    <div class="muro" id="muro" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <h1>ChacaDavid</h1>
+        <p class="subtitulo">La nueva imagen de la chicha peruana</p>
+        <p class="intro">Cantante de chicha peruana con música variada. Pon el ambiente en tu matrimonio, cumpleaños o fiesta y haz que nadie se quede sentado.</p>
+        <div class="acciones">
+          <a class="btn lleno" href="#contacto">Cotizar mi evento</a>
+          <a class="btn borde" href="https://www.tiktok.com/@chacadavid" target="_blank" rel="noopener">Ver su TikTok</a>
+        </div>
+      </div>
+      <div class="retrato">
+        <div class="arco"><div><img class="foto" src="foto-1.jpg" alt="ChacaDavid con gorra blanca y lentes de sol"></div></div>
+        <div class="sello"><img src="logo.png" alt="Logo de ChacaDavid, La Nueva Imagen, música variada"></div>
+        <div class="pegatina-grande">¡Música variada!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cinta" id="cinta" aria-hidden="true">
+    <div class="pista"><span>Chicha peruana ★ Música variada ★ La nueva imagen ★ Show en vivo ★</span></div>
+  </div>
+
+  <section id="conoce">
+    <div class="wrap dos">
+      <div class="marco alto"><img src="foto-2.jpg" alt="ChacaDavid con gorra de flores y polo blanco" loading="lazy"></div>
+      <div class="texto">
+        <h2>La chicha de siempre, con una imagen nueva</h2>
+        <p>ChacaDavid es cantante de chicha peruana. Sube al escenario con energía, voz propia y un repertorio pensado para que el público baile y cante con él.</p>
+        <p>Su propuesta se llama La Nueva Imagen: respeta la esencia de la chicha y le suma una presentación cuidada y cercana con quienes lo escuchan.</p>
+        <!-- COMPLETAR: de dónde es, cuándo empezó a cantar, dónde ha tocado, cuántos años de carrera. -->
+      </div>
+    </div>
+  </section>
+
+  <section id="envivo" class="envivo">
+    <div class="wrap">
+      <h2>Así se vive su show</h2>
+      <p class="lead">Escenario, luces y gente bailando. Esto es lo que llega a tu evento.</p>
+      <div class="polaroids">
+        <figure class="pol a">
+          <img src="show-1.jpg" alt="Show en vivo de noche, con micrófonos y luces sobre el escenario" loading="lazy">
+          <span class="pegatina">En vivo</span>
+        </figure>
+        <figure class="pol b">
+          <img src="show-2.jpg" alt="Grupo en el escenario con micrófonos y luces verdes" loading="lazy">
+          <span class="pegatina">Show</span>
+        </figure>
+        <div class="pide">
+          <p>¿Tu evento es el próximo?</p>
+          <a class="btn lleno" href="#contacto">Cotizar ahora</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="repertorio">
+    <div class="wrap">
+      <h2>Un repertorio para toda la noche</h2>
+      <p class="lead">Chicha para empezar la fiesta y música variada para mantenerla encendida hasta el final.</p>
+      <div class="tres">
+        <article>
+          <h3>Chicha peruana</h3>
+          <p>Los ritmos que todos reconocen, con guitarras, timbales y letras que se cantan a coro.</p>
+        </article>
+        <article>
+          <h3>Música variada</h3>
+          <p>Un repertorio amplio para que cada invitado encuentre algo que bailar.</p>
+        </article>
+        <article>
+          <h3>Ambiente de fiesta</h3>
+          <p>Un show cercano, que contagia y deja buenos recuerdos en tu evento.</p>
+        </article>
+      </div>
+      <!-- COMPLETAR: nombres de canciones o temas propios. Si tiene videos, se pueden enlazar aquí. -->
+    </div>
+  </section>
+
+  <section id="eventos" class="eventos">
+    <div class="wrap dos invertido">
+      <div>
+        <h2>Para cada ocasión</h2>
+        <ul>
+          <li>Matrimonios</li>
+          <li>Cumpleaños y quinceaños</li>
+          <li>Aniversarios</li>
+          <li>Fiestas privadas</li>
+          <li>Eventos de empresa</li>
+          <li>Locales y discotecas</li>
+        </ul>
+        <p class="nota">Cuéntale qué evento tienes y te responde con disponibilidad y precio.</p>
+      </div>
+      <div class="marco ancho"><img src="foto-3.jpg" alt="ChacaDavid con polo blanco" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <div class="wrap dos">
+      <div>
+        <h2>Contrata a ChacaDavid</h2>
+        <p class="lead">Llena el formulario y se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+        <dl class="datos">
+          <div>
+            <dt>WhatsApp y llamadas</dt>
+            <dd><a href="https://wa.me/51993289571" target="_blank" rel="noopener">993 289 571</a></dd>
+          </div>
+          <div>
+            <dt>TikTok</dt>
+            <dd><a href="https://www.tiktok.com/@chacadavid" target="_blank" rel="noopener">@chacadavid</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <form id="form-cotizar" novalidate>
+        <h3>Cotiza tu evento</h3>
+        <label for="nombre">Tu nombre
+          <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Nombre y apellido" required>
+        </label>
+        <div class="fila-form">
+          <label for="evento">Tipo de evento
+            <select id="evento" name="evento">
+              <option>Matrimonio</option>
+              <option>Cumpleaños o quinceaños</option>
+              <option>Aniversario</option>
+              <option>Fiesta privada</option>
+              <option>Evento de empresa</option>
+              <option>Local o discoteca</option>
+              <option>Otro</option>
+            </select>
+          </label>
+          <label for="fecha">Fecha
+            <input type="date" id="fecha" name="fecha">
+          </label>
+        </div>
+        <label for="lugar">Lugar del evento
+          <input type="text" id="lugar" name="lugar" placeholder="Distrito y ciudad">
+        </label>
+        <label for="detalle">Algo más que quieras contarle
+          <textarea id="detalle" name="detalle" rows="3" placeholder="Cantidad de invitados, horas de show, etc."></textarea>
+        </label>
+        <a class="btn lleno" id="enviar" href="https://wa.me/51993289571" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <p class="ayuda" id="aviso">Se abre WhatsApp con tu mensaje. Nada se envía hasta que lo mandes allí.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="marca" href="#inicio">
+      <img src="logo.png" alt="">
+      <span>ChacaDavid</span>
+    </a>
+    <nav aria-label="Pie de página">
+      <a href="#conoce">Conócelo</a>
+      <a href="#envivo">En vivo</a>
+      <a href="#repertorio">Música</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <p>La Nueva Imagen. Música variada.</p>
+  </div>
+</footer>
+
+<a class="flotante" href="https://wa.me/51993289571?text=Hola%20ChacaDavid%2C%20quiero%20informaci%C3%B3n%20para%20contratarte." target="_blank" rel="noopener" aria-label="Escribir a ChacaDavid por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.38 4 15.01c0 2.27.63 4.4 1.74 6.21L4 29l7.98-1.7a12.04 12.04 0 0 0 4.06.7C22.68 28 28 22.62 28 16c0-6.63-5.32-13-11.96-13Zm0 22a9.9 9.9 0 0 1-3.37-.58l-.5-.18-4.74 1.01 1.02-4.6-.2-.52A9.87 9.87 0 0 1 6.1 15.01C6.1 9.5 10.55 5 16.04 5c5.48 0 9.9 4.5 9.9 10.02 0 5.5-4.42 9.98-9.9 9.98Zm5.43-7.45c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+  /* Muro de afiches del inicio: cada fila se duplica para que el movimiento sea continuo */
+  var FILAS = [
+    [["ChacaDavid","y"],["La nueva imagen","r"],["Música variada","v"],["Chicha peruana","c"],["Show en vivo","n"],["Baila toda la noche","k"]],
+    [["Matrimonios","c"],["Cumpleaños","y"],["Aniversarios","r"],["Fiestas privadas","v"],["Eventos de empresa","n"],["Locales y discotecas","k"]],
+    [["¡Contrátalo ya!","r"],["Chicha de siempre","v"],["Para bailar","y"],["ChacaDavid","c"],["La nueva imagen","k"],["Música variada","n"]],
+    [["Show en vivo","y"],["Chicha peruana","n"],["ChacaDavid","r"],["Baila toda la noche","c"],["Música variada","k"],["¡Contrátalo ya!","v"]]
+  ];
+  var muro = document.getElementById("muro");
+  FILAS.forEach(function (fila, i) {
+    var html = fila.map(function (t) { return '<span class="t ' + t[1] + '">' + t[0] + "</span>"; }).join("");
+    var el = document.createElement("div");
+    el.className = "fila" + (i % 2 ? " inversa" : "");
+    el.innerHTML = html + html;
+    muro.appendChild(el);
+  });
+  muro.classList.add("listo");
+
+  /* Cinta rosa */
+  var cinta = document.getElementById("cinta");
+  var pista = cinta.querySelector(".pista");
+  var unidad = pista.innerHTML, mitad = "";
+  for (var k = 0; k < 4; k++) mitad += unidad;
+  pista.innerHTML = mitad + mitad;
+  cinta.classList.add("listo");
+
+  /* Formulario: arma el mensaje de WhatsApp */
+  var NUMERO = "51993289571";
+  var ids = ["nombre", "evento", "fecha", "lugar", "detalle"];
+  var enlace = document.getElementById("enviar");
+  var aviso = document.getElementById("aviso");
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function fechaLarga(v) {
+    if (!v) return "";
+    var p = v.split("-");
+    return p[2] + "/" + p[1] + "/" + p[0];
+  }
+  function actualizar() {
+    var n = val("nombre");
+    var lineas = ["Hola ChacaDavid, soy " + (n || "(tu nombre)") + ". Quiero cotizar un show.", "Evento: " + val("evento")];
+    if (val("fecha")) lineas.push("Fecha: " + fechaLarga(val("fecha")));
+    if (val("lugar")) lineas.push("Lugar: " + val("lugar"));
+    if (val("detalle")) lineas.push("Detalle: " + val("detalle"));
+    enlace.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(lineas.join("\n"));
+  }
+  ids.forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener("input", actualizar);
+    el.addEventListener("change", actualizar);
+  });
+  enlace.addEventListener("click", function (e) {
+    if (!val("nombre")) {
+      e.preventDefault();
+      aviso.textContent = "Escribe tu nombre para poder enviarlo.";
+      aviso.style.color = "#ffe11a";
+      document.getElementById("nombre").focus();
+    }
+  });
+  document.getElementById("form-cotizar").addEventListener("submit", function (e) { e.preventDefault(); });
+  actualizar();
+</script>
+
+</body>
+</html>
